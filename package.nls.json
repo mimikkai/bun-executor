@@ -1,0 +1,9 @@
+{
+  "cmd.installBun": "Bun: Install Bun",
+  "cmd.checkBun": "Bun: Re-check Bun installation",
+  "cmd.refreshPanel": "Bun: Refresh monitor panel",
+  "cmd.openDocs": "Bun: Open installation docs",
+  "cmd.killProcess": "Bun: Kill process",
+  "view.monitor": "Bun Monitor",
+  "welcome": "Bun was not found on this system.\n[Install Bun](command:bunExecutor.installBun)\nTo learn more about Bun, [read the docs](https://bun.sh/docs)."
+}

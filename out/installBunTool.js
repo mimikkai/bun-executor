@@ -77,10 +77,11 @@ class InstallBunTool extends tool_1.Tool {
                 const v = await (0, tool_1.sh)(found, ["--version"]);
                 // Modal reload prompt: the installer mutates the user PATH and the
                 // extension host only sees the new PATH after a window reload.
+                const reload = vscode.l10n.t("Reload Window");
                 void vscode.window
-                    .showInformationMessage(`Bun ${v.out.trim()} was installed successfully. Reload VS Code so Bun appears on PATH.`, { modal: true }, "Reload Window")
+                    .showInformationMessage(vscode.l10n.t("Bun {0} was installed successfully. Reload VS Code so Bun appears on PATH.", v.out.trim()), { modal: true }, reload)
                     .then((pick) => {
-                    if (pick === "Reload Window") {
+                    if (pick === reload) {
                         void vscode.commands.executeCommand("workbench.action.reloadWindow");
                     }
                 });

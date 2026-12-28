@@ -2,8 +2,9 @@
   "name": "bun-executor",
   "displayName": "Bun Executor",
   "description": "Installs Bun on demand, shows a live Bun monitoring panel, and exposes MCP tools to install Bun and execute JS with it.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "mimikkai",
+  "l10n": "./l10n",
   "license": "MIT",
   "engines": { "vscode": "^1.110.0" },
   "activationEvents": ["onStartupFinished"],
@@ -12,20 +13,20 @@
   "categories": ["Other"],
   "contributes": {
     "commands": [
-      { "command": "bunExecutor.installBun", "title": "Bun: Install Bun", "category": "Bun" },
-      { "command": "bunExecutor.checkBun", "title": "Bun: Re-check Bun installation", "category": "Bun" },
-      { "command": "bunExecutor.refreshPanel", "title": "Bun: Refresh monitor panel", "category": "Bun" },
-      { "command": "bunExecutor.openDocs", "title": "Bun: Open installation docs", "category": "Bun" },
-      { "command": "bunExecutor.killProcess", "title": "Bun: Kill process", "category": "Bun" }
+      { "command": "bunExecutor.installBun", "title": "%cmd.installBun%" },
+      { "command": "bunExecutor.checkBun", "title": "%cmd.checkBun%" },
+      { "command": "bunExecutor.refreshPanel", "title": "%cmd.refreshPanel%" },
+      { "command": "bunExecutor.openDocs", "title": "%cmd.openDocs%" },
+      { "command": "bunExecutor.killProcess", "title": "%cmd.killProcess%" }
     ],
     "views": {
       "bun-explorer": [
-        { "id": "bunExecutor.monitor", "name": "Bun Monitor", "icon": "media/bun.svg" }
+        { "id": "bunExecutor.monitor", "name": "%view.monitor%", "icon": "media/bun.svg" }
       ]
     },
     "viewsContainers": {
       "panel": [
-        { "id": "bun-explorer", "title": "Bun Monitor", "icon": "media/bun.svg" }
+        { "id": "bun-explorer", "title": "%view.monitor%", "icon": "media/bun.svg" }
       ]
     },
     "menus": {
@@ -36,7 +37,7 @@
     "viewsWelcome": [
       {
         "view": "bunExecutor.monitor",
-        "contents": "Bun was not found on this system.\n[Install Bun](command:bunExecutor.installBun)\nTo learn more about Bun, [read the docs](https://bun.sh/docs)."
+        "contents": "%welcome%"
       }
     ],
     "languageModelTools": [

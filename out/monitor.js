@@ -121,7 +121,7 @@ function killBunProcess(pid, refresh) {
     const args = process.platform === "win32" ? ["/PID", String(pid), "/F"] : ["-9", String(pid)];
     (0, child_process_1.execFile)(cmd, args, { timeout: 5000, windowsHide: true }, (err) => {
         if (err) {
-            void vscode.window.showErrorMessage(`Failed to kill pid ${pid}: ${err.message}`);
+            void vscode.window.showErrorMessage(vscode.l10n.t("Failed to kill pid {0}: {1}", pid, err.message));
         }
         refresh();
     });
@@ -163,7 +163,7 @@ class BunMonitorProvider {
             item.iconPath = node.desc
                 ? new vscode.ThemeIcon("check", new vscode.ThemeColor("testing.iconPassed"))
                 : new vscode.ThemeIcon("error", new vscode.ThemeColor("testing.iconFailed"));
-            item.tooltip = node.desc || "Bun was not found on PATH";
+            item.tooltip = node.desc || vscode.l10n.t("Bun was not found on PATH");
             return item;
         }
         if (node.type === "info") {
@@ -186,7 +186,7 @@ class BunMonitorProvider {
             return nodes;
         }
         nodes.push(new Node("status", `Bun ${b.version}`, b.path));
-        nodes.push(new Node("info", "Processes", `${this.procs.length} running`));
+        nodes.push(new Node("info", vscode.l10n.t("Processes"), vscode.l10n.t("{0} running", this.procs.length)));
         for (const p of this.procs) {
             nodes.push(new Node("process", p.name + (p.time ? ` (${p.time})` : ""), null, p.pid));
         }
@@ -200,13 +200,13 @@ function updateStatusBar(item, provider) {
     const b = provider.bun;
     if (b.installed) {
         item.text = `$(check) Bun ${b.version}`;
-        item.tooltip = `Bun installed at ${b.path} — click to open the Bun Monitor`;
+        item.tooltip = vscode.l10n.t("Bun installed at {0} — click to open the Bun Monitor", b.path ?? "");
         item.backgroundColor = undefined;
         item.command = "bunExecutor.refreshPanel";
     }
     else {
-        item.text = "$(cloud-download) Install Bun";
-        item.tooltip = "Bun was not found — click to install Bun";
+        item.text = `$(cloud-download) ${vscode.l10n.t("Install Bun")}`;
+        item.tooltip = vscode.l10n.t("Bun was not found — click to install Bun");
         item.backgroundColor = undefined;
         item.command = "bunExecutor.installBun";
     }
@@ -221,10 +221,13 @@ function bunInstallCommand() {
         : "curl -fsSL https://bun.sh/install | bash";
 }
 function promptModalReload(version) {
+    const reload = vscode.l10n.t("Reload Window");
     void vscode.window
-        .showInformationMessage(`Bun ${version} was installed successfully. Reload VS Code so Bun appears on PATH.`, { modal: true }, "Reload Window")
+        .showInformationMessage(version
+        ? vscode.l10n.t("Bun {0} was installed successfully. Reload VS Code so Bun appears on PATH.", version)
+        : vscode.l10n.t("Bun was installed successfully. Reload VS Code so Bun appears on PATH."), { modal: true }, reload)
         .then((pick) => {
-        if (pick === "Reload Window") {
+        if (pick === reload) {
             void vscode.commands.executeCommand("workbench.action.reloadWindow");
         }
     });
@@ -232,7 +235,7 @@ function promptModalReload(version) {
 async function ensureBun(refresh) {
     const info = await detectBun();
     if (info.installed) {
-        void vscode.window.showInformationMessage(`Bun ${info.version} is already installed.`);
+        void vscode.window.showInformationMessage(vscode.l10n.t("Bun {0} is already installed.", info.version ?? ""));
         return;
     }
     const term = vscode.window.createTerminal({ name: "Bun install" });
@@ -294,10 +297,10 @@ function registerMonitor(context) {
     context.subscriptions.push(tree, statusItem, vscode.commands.registerCommand("bunExecutor.installBun", () => ensureBun(refresh)), vscode.commands.registerCommand("bunExecutor.checkBun", async () => {
         const info = await detectBun();
         if (info.installed) {
-            void vscode.window.showInformationMessage(`Bun ${info.version} found on PATH.`);
+            void vscode.window.showInformationMessage(vscode.l10n.t("Bun {0} found on PATH.", info.version ?? ""));
         }
         else {
-            void vscode.window.showWarningMessage("Bun was not found on PATH.");
+            void vscode.window.showWarningMessage(vscode.l10n.t("Bun was not found on PATH"));
         }
         refresh();
     }), vscode.commands.registerCommand("bunExecutor.refreshPanel", refresh), vscode.commands.registerCommand("bunExecutor.openDocs", () => vscode.env.openExternal(vscode.Uri.parse(DOCS_URL))), vscode.commands.registerCommand("bunExecutor.killProcess", (node) => {
@@ -312,11 +315,13 @@ function registerMonitor(context) {
     void provider.refreshData().then(async () => {
         updateStatusBar(statusItem, provider);
         if (!provider.bun.installed) {
-            const choice = await vscode.window.showWarningMessage('"Bun" was not found on this system. Some features require Bun to execute code. Install it now?', "Install Bun", "Docs");
-            if (choice === "Install Bun") {
+            const install = vscode.l10n.t("Install Bun");
+            const docs = vscode.l10n.t("Docs");
+            const choice = await vscode.window.showWarningMessage(vscode.l10n.t('"Bun" was not found on this system. Some features require Bun to execute code. Install it now?'), install, docs);
+            if (choice === install) {
                 await ensureBun(refresh);
             }
-            else if (choice === "Docs") {
+            else if (choice === docs) {
                 await vscode.env.openExternal(vscode.Uri.parse(DOCS_URL));
             }
         }

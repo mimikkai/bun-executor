@@ -1,0 +1,16 @@
+{
+  "Install Bun": "Установить Bun",
+  "Docs": "Документация",
+  "Reload Window": "Перезагрузить окно",
+  "Processes": "Процессы",
+  "{0} running": "запущено: {0}",
+  "Bun was not found on PATH": "Bun не найден в PATH",
+  "Bun was not found — click to install Bun": "Bun не найден — нажмите, чтобы установить",
+  "Bun installed at {0} — click to open the Bun Monitor": "Bun установлен в {0} — нажмите, чтобы открыть монитор Bun",
+  "Bun {0} is already installed.": "Bun {0} уже установлен.",
+  "Bun {0} found on PATH.": "Bun {0} найден в PATH.",
+  "Bun {0} was installed successfully. Reload VS Code so Bun appears on PATH.": "Bun {0} успешно установлен. Перезагрузите окно, чтобы Bun появился в PATH.",
+  "Bun was installed successfully. Reload VS Code so Bun appears on PATH.": "Bun успешно установлен. Перезагрузите окно, чтобы Bun появился в PATH.",
+  "\"Bun\" was not found on this system. Some features require Bun to execute code. Install it now?": "«Bun» не найден в системе. Часть функций требует Bun для выполнения кода. Установить сейчас?",
+  "Failed to kill pid {0}: {1}": "Не удалось завершить процесс {0}: {1}"
+}
