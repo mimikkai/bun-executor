@@ -205,9 +205,9 @@ function updateStatusBar(item, provider) {
         item.command = "bunExecutor.refreshPanel";
     }
     else {
-        item.text = "$(error) Bun required";
+        item.text = "$(cloud-download) Install Bun";
         item.tooltip = "Bun was not found — click to install Bun";
-        item.backgroundColor = new vscode.ThemeColor("statusBarItem.errorBackground");
+        item.backgroundColor = undefined;
         item.command = "bunExecutor.installBun";
     }
     item.show();
