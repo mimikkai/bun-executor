@@ -309,22 +309,7 @@ function registerMonitor(context) {
     }));
     const refreshTimer = setInterval(refresh, REFRESH_MS);
     context.subscriptions.push({ dispose: () => clearInterval(refreshTimer) });
-    // First paint.
+    // First paint. Missing Bun is surfaced by the status bar and the panel only.
     refresh();
-    // On startup: if Bun is not installed, notify the user with an install offer.
-    void provider.refreshData().then(async () => {
-        updateStatusBar(statusItem, provider);
-        if (!provider.bun.installed) {
-            const install = vscode.l10n.t("Install Bun");
-            const docs = vscode.l10n.t("Docs");
-            const choice = await vscode.window.showWarningMessage(vscode.l10n.t('"Bun" was not found on this system. Some features require Bun to execute code. Install it now?'), install, docs);
-            if (choice === install) {
-                await ensureBun(refresh);
-            }
-            else if (choice === docs) {
-                await vscode.env.openExternal(vscode.Uri.parse(DOCS_URL));
-            }
-        }
-    });
 }
 //# sourceMappingURL=monitor.js.map
